@@ -18,6 +18,11 @@ dev = [
 [tool.uv]
 # Dev tooling only: Home Assistant loads the integration from custom_components.
 package = false
+# pytest-homeassistant-custom-component pins Home Assistant 2026.10.4, which pins
+# Pillow 12.3.0 and carries open Pillow security advisories fixed in 13.0.0. Pillow
+# is only pulled in by Home Assistant itself (dev environment, never shipped).
+# Drop this once a pytest-homeassistant-custom-component release requires Pillow >= 13.
+override-dependencies = ["pillow>=13.0.0"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
